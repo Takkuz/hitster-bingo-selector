@@ -1,8 +1,10 @@
 // Bump the version whenever any cached file changes so clients pick up the update.
-const CACHE = 'hitster-bingo-v7';
+const CACHE = 'hitster-bingo-v8';
 const ASSETS = [
   './',
   './index.html',
+  './style.css',
+  './app.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

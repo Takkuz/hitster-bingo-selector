@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f1fb, #120f1d);
+  --card: light-dark(#ffffff, #1f1a30);
+  --text: light-dark(#1b1530, #f1eefc);
+  --muted: light-dark(#5d5675, #b3abcc);
+  --accent: #c13cff;
+  font-family: system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: start center;
+  background: var(--bg);
+  color: var(--text);
+  padding: 1rem;
+}
+main {
+  width: min(100%, 32rem);
+  background: var(--card);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .15);
+  text-align: center;
+}
+h1 { margin: 0 0 1rem; font-size: 1.6rem; text-wrap: balance; }
+fieldset { border: 0; margin: 0 0 1.25rem; padding: 0; }
+legend { margin-inline: auto; margin-bottom: .5rem; color: var(--muted); }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.modes label {
+  display: block;
+  padding: .75rem;
+  border: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: .75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.modes label small { display: block; font-weight: 400; color: var(--muted); }
+.modes input { position: absolute; opacity: 0; pointer-events: none; }
+.modes label:has(input:checked) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.modes label:has(input:checked) small { color: #fff; }
+.modes label:has(input:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
+button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.5rem;
+  width: 100%;
+  padding: 1.25rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+/* Mobile browsers draw a rectangular tap overlay that ignores border-radius */
+button, .modes label { -webkit-tap-highlight-color: transparent; }
+button { touch-action: manipulation; transition: scale .1s; }
+button:hover { filter: brightness(1.1); }
+button:active:not([aria-disabled="true"]) { scale: .97; filter: brightness(.9); }
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+button[aria-disabled="true"] { opacity: .6; cursor: progress; }
+#result {
+  margin-top: 1.5rem;
+  min-height: 17rem;
+  border-radius: 1rem;
+  padding: 1rem;
+  /* Matches the dark background of the neon icons */
+  background: #000e17;
+  color: #e8f1f5;
+  border: 2px solid var(--cat-color);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cat-color) 60%, transparent);
+  transition: border-color .15s, box-shadow .15s;
+}
+#result:empty { background: transparent; border-color: transparent; box-shadow: none; }
+#result img { display: block; width: 9rem; height: auto; aspect-ratio: 240 / 216; margin: 0 auto .25rem; }
+#result h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.8rem;
+  color: var(--cat-color);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--cat-color) 70%, transparent);
+}
+#result p { margin: 0; text-wrap: pretty; }
+#result.spinning p { visibility: hidden; }
+footer { margin-top: 1rem; font-size: .8rem; color: var(--muted); }
+footer a { color: inherit; }
+#install {
+  width: auto;
+  margin-top: .75rem;
+  padding: .5rem 1rem;
+  font-size: .9rem;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--accent);
+}
+.timer {
+  --p: 1;
+  --timer-color: #38c4ef;
+  margin-top: 2.5rem;
+  display: grid;
+  gap: .5rem;
+}
+.timer.ending { --timer-color: #ff4d5e; }
+#timer-display {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--timer-color);
+}
+.timer-bar {
+  height: .6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--timer-color) 20%, transparent);
+  overflow: hidden;
+}
+.timer-bar::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: calc(var(--p) * 100%);
+  background: var(--timer-color);
+  box-shadow: 0 0 10px var(--timer-color);
+}
+#timer-btn {
+  font-size: 1.2rem;
+  padding: 1rem 1.5rem;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--timer-color);
+}
+.timer.done #timer-display { animation: blink .5s steps(2, jump-none) 4; }
+@keyframes blink { 50% { opacity: .2; } }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  #result, button { transition: none; }
+  .timer.done #timer-display { animation: none; }
+}
